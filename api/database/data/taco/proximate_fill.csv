@@ -1,0 +1,5 @@
+foodId,moisture,kcal,kJ,protein,lipids,carbohydrates,dietaryFiber,source,source_ref,notes
+457,89.9,38,165,2.98,0.36,5.95,0.00,TBCA,BRC0070G,"Leite, vaca, desnatado, UHT (Vigor). Proximate ausente na TACO 4ª ed. (NA/*); preenchido só campos vazios."
+458,88.0,62,261,3.19,3.39,4.80,0.00,TBCA,BRC0043G,"Leite, vaca, integral, fluido pasteurizado (média). Proximate ausente na TACO 4ª ed.; preenchido só campos vazios."
+516,0.6,0,0,0,0,0,0,derived,ash,"Sal dietético: TACO traz umidade/cinzas (~99% ash) sem energia; energia e macros = 0 (sal não contribui kcal)."
+517,0.4,0,0,0,0,0,0,derived,ash,"Sal grosso: TACO traz umidade sem energia; energia e macros = 0 (sal não contribui kcal)."
