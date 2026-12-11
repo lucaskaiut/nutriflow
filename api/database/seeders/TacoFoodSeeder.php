@@ -13,7 +13,8 @@ use RuntimeException;
 
 /**
  * Importa a TACO 4ª ed. (database/data/taco, ver README). Idempotente: atualiza pelo id da fonte.
- * Valores vazios na fonte permanecem NULL — nada é estimado.
+ * Valores vazios na TACO permanecem NULL, exceto quando `proximate_fill.csv` traz um preenchimento
+ * documentado (TBCA ou zero derivado de cinzas) — nunca sobrescreve um valor já presente na TACO.
  */
 class TacoFoodSeeder extends Seeder
 {
@@ -29,16 +30,29 @@ class TacoFoodSeeder extends Seeder
         'vitaminC' => 'vitamin_c_mg',
     ];
 
+    /** Campos de composição centesimal que podem ser completados pelo fill. */
+    private const PROXIMATE = [
+        'moisture',
+        'kcal',
+        'kJ',
+        'protein',
+        'lipids',
+        'carbohydrates',
+        'dietaryFiber',
+    ];
+
     public function run(): void
     {
         $dir = database_path('data/taco');
         $foods = $this->read("{$dir}/food.csv");
         $nutrients = collect($this->read("{$dir}/nutrients.csv"))->keyBy('foodId');
+        $fills = collect($this->read("{$dir}/proximate_fill.csv"))->keyBy('foodId');
         $categories = FoodCategory::query()->pluck('id', 'slug');
 
-        DB::transaction(function () use ($foods, $nutrients, $categories): void {
+        DB::transaction(function () use ($foods, $nutrients, $fills, $categories): void {
             foreach ($foods as $row) {
                 $n = $nutrients->get($row['id']) ?? throw new RuntimeException("TACO: alimento {$row['id']} sem nutrientes.");
+                $n = $this->applyProximateFill($n, $fills->get($row['id']));
                 $slug = FoodCategorySeeder::TACO_SLUGS[(int) $row['categoryId']][0] ?? 'outros';
 
                 $food = Food::query()->updateOrCreate(
@@ -65,6 +79,35 @@ class TacoFoodSeeder extends Seeder
                 }
             }
         });
+    }
+
+    /**
+     * Completa apenas campos vazios da linha TACO com o fill documentado.
+     *
+     * @param  array<string, string>  $nutrient
+     * @param  array<string, string>|null  $fill
+     * @return array<string, string>
+     */
+    private function applyProximateFill(array $nutrient, ?array $fill): array
+    {
+        if ($fill === null) {
+            return $nutrient;
+        }
+
+        foreach (self::PROXIMATE as $field) {
+            if (trim((string) ($nutrient[$field] ?? '')) !== '') {
+                continue;
+            }
+
+            $candidate = trim((string) ($fill[$field] ?? ''));
+            if ($candidate === '') {
+                continue;
+            }
+
+            $nutrient[$field] = $candidate;
+        }
+
+        return $nutrient;
     }
 
     private function value(string $raw): ?string
