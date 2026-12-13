@@ -44,10 +44,23 @@ class Food extends Model
         ];
     }
 
-    /** Alimentos que a pessoa pode ver/usar: base de referência + os próprios. */
+    /**
+     * Base de referência + alimentos da própria pessoa.
+     * Com a TBCA carregada, a TACO sai da busca (receitas antigas que apontam para ela continuam válidas).
+     */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
-        return $query->where(fn (Builder $q) => $q->whereNull('foods.user_id')->orWhere('foods.user_id', $user->id));
+        $tbca = self::query()->where('source', FoodSource::TBCA)->exists();
+
+        return $query->where(function (Builder $q) use ($user, $tbca) {
+            $q->where('foods.user_id', $user->id)
+                ->orWhere(function (Builder $q) use ($tbca) {
+                    $q->whereNull('foods.user_id');
+                    if ($tbca) {
+                        $q->where('foods.source', FoodSource::TBCA);
+                    }
+                });
+        });
     }
 
     public function isCustom(): bool

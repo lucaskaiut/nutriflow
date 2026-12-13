@@ -43,6 +43,12 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureRateLimiting();
         $this->configurePolicies();
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                \App\Modules\Food\Console\ImportTbcaCommand::class,
+            ]);
+        }
     }
 
     private function configureRateLimiting(): void

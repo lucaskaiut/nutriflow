@@ -5,7 +5,7 @@ veja o [README da raiz](../README.md). Arquitetura, modelagem e regras de cálcu
 [docs/arquitetura.md](../docs/arquitetura.md).
 
 Módulos do NutriFlow: `app/Modules/{Nutrition,Account,Food,Recipe,SavedMeal,Diary,Goal,Tracking,Report}`.
-Base TACO: `database/data/taco` (fonte e tratamento em `README.md`).
+Base de alimentos: TBCA 7.3, cache local em `database/data/tbca` (`php artisan tbca:import`). Sem esse cache, o seeder usa a TACO em `database/data/taco`.
 
 ## Produção
 

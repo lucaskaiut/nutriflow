@@ -43,7 +43,7 @@ export type Food = {
   name: string;
   description: string | null;
   category: { slug: string; name: string } | null;
-  source: 'taco' | 'custom';
+  source: 'tbca' | 'taco' | 'custom';
   source_label: string;
   is_custom: boolean;
   is_owner: boolean;

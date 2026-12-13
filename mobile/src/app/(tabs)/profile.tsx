@@ -89,7 +89,7 @@ export default function ProfileScreen() {
         </MenuGroup>
       </View>
 
-      <Text variant="tiny" tone="subtle">NutriFlow 1.0.0 · Composição dos alimentos: TACO 4ª ed. (NEPA/UNICAMP)</Text>
+      <Text variant="tiny" tone="subtle">NutriFlow 1.0.0 · Composição dos alimentos: TBCA 7.3 (USP/FoRC)</Text>
     </Screen>
   );
 }

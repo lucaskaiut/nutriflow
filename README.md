@@ -14,7 +14,7 @@ nox-health/
 
 - **API:** Laravel 13, PHP 8.4, Sanctum (tokens Bearer), MySQL 8.4, `brick/math` (cálculos decimais exatos).
 - **App:** Expo SDK 58, Expo Router, TanStack Query, Zustand, React Hook Form + Zod, react-native-svg.
-- **Base de alimentos:** TACO 4ª ed. (NEPA/UNICAMP), com 597 alimentos e fonte documentada em `api/database/data/taco/README.md`.
+- **Base de alimentos:** TBCA 7.3 (USP/FoRC), importada para uso local. Enquanto o cache não existir, a busca usa a TACO 4ª ed. (NEPA/UNICAMP). Ver `api/database/data/tbca/README.md`.
 
 Detalhes de arquitetura, modelagem, regras de cálculo, segurança/LGPD e backup estão em
 **[docs/arquitetura.md](docs/arquitetura.md)**.
@@ -40,7 +40,7 @@ docker compose -p nutriflow up -d --build mysql api nginx mailpit
 ```
 
 Na primeira subida, o container cria `api/.env` a partir de `api/.env.docker`, instala as
-dependências, gera a `APP_KEY`, roda as migrations e os seeders (categorias, TACO e uma conta
+dependências, gera a `APP_KEY`, roda as migrations e os seeders (categorias, TACO ou TBCA e uma conta
 demo em `APP_ENV=local`). Acompanhe com `docker compose -p nutriflow logs -f api`.
 
 | Serviço | URL |
@@ -80,7 +80,10 @@ docker compose -p nutriflow exec api php artisan migrate
 # recriar o banco do zero + seeders (APAGA os dados locais)
 docker compose -p nutriflow exec api php artisan migrate:fresh --seed
 
-# reimportar só a base TACO (idempotente)
+# baixar a TBCA 7.3 (uso local; os dados não entram no git) e passar a busca para ela
+docker compose -p nutriflow exec api php artisan tbca:import
+
+# reimportar só a base TACO (idempotente; a busca só a usa enquanto a TBCA não foi importada)
 docker compose -p nutriflow exec api php artisan db:seed --class=Database\\Seeders\\FoodCategorySeeder
 docker compose -p nutriflow exec api php artisan db:seed --class=Database\\Seeders\\TacoFoodSeeder
 
@@ -172,7 +175,7 @@ criptografado e cópia externa com acesso restrito.
   refeições do dia, água e mini-gráfico, tudo no **dia local** da pessoa.
 - **Diário:** refeições por tipo (incluindo personalizada), alimentos e receitas, edição de quantidade,
   exclusão, duplicação para outro dia, navegação por datas (passado e planejamento futuro).
-- **Alimentos:** busca na TACO e nos alimentos próprios, categorias, favoritos, recentes,
+- **Alimentos:** busca na TBCA e nos alimentos próprios, categorias, favoritos, recentes,
   alimentos personalizados e medidas caseiras.
 - **Receitas:** ingredientes da base, unidades (g/kg/ml/L/un/medida), rendimento em porções e peso,
   valor total e por porção, consumo fracionado (ex.: 1,5 porção), favoritar, duplicar, arquivar,

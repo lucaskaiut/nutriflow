@@ -3,3 +3,7 @@
 .DS_Store
 backups/
 prototype/
+
+# Cache local da TBCA (uso pessoal; a tabela não é redistribuída)
+api/database/data/tbca/*
+!api/database/data/tbca/README.md

@@ -24,6 +24,7 @@ class FoodCategorySeeder extends Seeder
         13 => ['preparados', 'Alimentos preparados'],
         14 => ['leguminosas', 'Leguminosas e derivados'],
         15 => ['nozes', 'Nozes e sementes'],
+        16 => ['especiais', 'Alimentos para fins especiais'],
     ];
 
     public function run(): void

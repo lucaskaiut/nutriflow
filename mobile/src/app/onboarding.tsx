@@ -105,7 +105,7 @@ export default function OnboardingScreen() {
 
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
         {step === 1 && <Intro step="1 de 3" title="Registre o que você come."
-          text="Busque entre os 597 alimentos da tabela TACO ou cadastre os seus, em gramas, unidades ou medidas caseiras. O app soma calorias e macronutrientes de cada refeição." />}
+          text="Busque na TBCA ou cadastre os seus, em gramas ou medidas caseiras. O app soma calorias e macronutrientes de cada refeição." />}
         {step === 2 && <Intro step="2 de 3" title="Receitas calculadas por porção."
           text="Cadastre os ingredientes e o rendimento uma vez. Depois registre meia, uma ou uma porção e meia, e o valor nutricional é calculado a partir da receita." />}
         {step === 3 && <Intro step="3 de 3" title="Peso, medidas e água."

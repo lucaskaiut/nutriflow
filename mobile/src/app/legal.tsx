@@ -15,7 +15,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
     body: [
       'Dados de cadastro: nome, e-mail e senha (armazenada apenas como hash criptográfico).',
       'Dados pessoais sensíveis de saúde (LGPD, art. 5º, II): data de nascimento, sexo, altura, peso, medidas corporais, refeições, consumo de água e metas.',
-      'Valores nutricionais de referência vêm da Tabela Brasileira de Composição de Alimentos (TACO, 4ª ed., NEPA/UNICAMP).',
+      'Valores nutricionais de referência vêm da Tabela Brasileira de Composição de Alimentos (TBCA, versão 7.3, USP/FoRC, 2025).',
     ],
   },
   {

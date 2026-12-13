@@ -44,7 +44,7 @@ export default function FoodSearchScreen() {
   });
 
   const openFood = (food: Food) => router.push({ pathname: '/foods/[id]', params: { id: food.id } });
-  const subtitle = target ? `Adicionar a ${target.label}` : 'Base TACO e seus alimentos';
+  const subtitle = target ? `Adicionar a ${target.label}` : 'Base TBCA e seus alimentos';
   const foods = search.data?.pages.flatMap((p) => p.items) ?? [];
   const showRecent = tab === 'foods' && !query && category === 'all' && scope === 'all' && (recent.data?.length ?? 0) > 0;
 

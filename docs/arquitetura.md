@@ -32,7 +32,7 @@ acontecem na API. O app só formata e mostra **prévias** enquanto a pessoa digi
 | `DECIMAL` no banco + `brick/math` (BigDecimal) nos cálculos | Nada de ponto flutuante binário em cálculos nutricionais. O arredondamento acontece só na borda (API → 1 casa). |
 | Datas do diário/água/peso em **data e hora locais** + fuso no perfil | "Hoje" é o dia do calendário de quem come. O servidor calcula "hoje" com `profiles.timezone` (`UserClock`), nunca em UTC. |
 | Metas versionadas (`nutrition_goals.effective_from`) | Relatórios de períodos passados usam a meta vigente na época. |
-| Base TACO importada por seeder idempotente | Fonte pública e citável, sem inventar valores: campos ausentes ficam `NULL` e aparecem como "—". |
+| Base **TBCA 7.3** (USP/FoRC) importada para uso local; TACO fica como reserva | A TBCA é mais nova e traz preparações, marca e medidas em gramas. O cache não entra no git. Sem ele, a busca continua na TACO. Campos ausentes ficam `NULL` e aparecem como "—". |
 | Recuperação de senha por **código de 6 dígitos** | Funciona bem no celular (sem depender de deep link). O código fica só como hash, expira em 30 min, é de uso único e tem tentativas limitadas. A resposta não revela se o e-mail existe. |
 | Lembretes como **notificações locais** | Nenhum dado de saúde passa por servidor de push. |
 | Unidades lb/in apenas na exibição | O servidor guarda sempre kg e cm, sem conversões acumuladas. |
@@ -45,7 +45,7 @@ acontecem na API. O app só formata e mostra **prévias** enquanto a pessoa digi
 |---|---|
 | `Nutrition` | Núcleo de cálculo: `Nutrients` (valor decimal imutável), `NutritionCalculator`, `QuantityConverter`, `ItemResolver` (valida posse e converte unidades), enums de unidade |
 | `Account` | Perfil, preferências, onboarding, `UserClock` (dia local), exportação e exclusão (LGPD), recuperação de senha |
-| `Food` | Categorias, alimentos (TACO + personalizados), nutrientes extras, medidas caseiras, favoritos, recentes |
+| `Food` | Categorias, alimentos (TBCA ou TACO + personalizados), nutrientes extras, medidas caseiras, favoritos, recentes |
 | `Recipe` | Receitas, ingredientes, foto privada, arquivamento, histórico de uso |
 | `SavedMeal` | Refeições salvas e envio ao diário |
 | `Diary` | Refeições e itens (snapshot), duplicação, edição de quantidade |
@@ -171,7 +171,7 @@ Respostas seguem o padrão do skeleton: `{ success, message, data, meta? }`; err
 
 ## 8. Limitações conhecidas
 
-- **Base de alimentos:** a TACO tem 597 alimentos crus/preparados, sem marcas, sem açúcares e sem gordura saturada, e alguns valores ausentes (ex.: fibra em 235 itens), que aparecem como "—". Não há medidas caseiras de referência (a TACO não as publica): cada pessoa cadastra as suas. Bebidas na TACO são expressas por 100 g.
+- **Base de alimentos:** a TBCA 7.3 é a referência quando o cache local existe (`php artisan tbca:import`). Valores continuam por 100 g. Traço e NA ficam ausentes. Medidas só entram quando a TBCA informa o peso em gramas (volume em mL fica de fora). A TACO (597 alimentos, 2011, sem marcas e sem medidas caseiras) permanece como reserva enquanto a TBCA não foi importada.
 - **Conversões de unidade:** não há conversão entre massa e volume (exige densidade). Por isso, um alimento em g aceita g, kg e medidas caseiras, mas não ml.
 - **Fuso horário:** o app envia o fuso do aparelho no onboarding e ao editar o perfil. Quem viaja precisa salvar o perfil para atualizar "hoje".
 - **Offline:** o app exige conexão; não há fila de sincronização offline.
